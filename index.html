@@ -1,122 +1,137 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DTA Miftahul Falah</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAFTAR NILAI RAPOT - Dashboard Guru</title>
 <style>
-:root{--hijau:#1b8a5a;--muda:#e8f5e9;--tua:#146a45}
-*{font-family:Poppins,sans-serif;box-sizing:border-box}body{margin:0;background:#f4f8f5}
-.app{display:flex;min-height:100vh}.sidebar{width:260px;background:var(--hijau);color:#fff;padding:20px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.profil-sidebar{text-align:center;margin-bottom:20px;padding:15px;background:rgba(255,255,255,.1);border-radius:12px}
-.profil-sidebar img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff}
-.sidebar button{width:100%;padding:12px;text-align:left;background:transparent;border:0;color:#fff;border-radius:8px;cursor:pointer;margin-bottom:5px}
-.sidebar button.active,.sidebar button:hover{background:var(--tua)}
-.main{flex:1;padding:25px}.page{display:none}.page.active{display:block}
-.card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-table{width:100%;background:#fff;border-radius:12px;border-collapse:collapse;overflow:hidden;margin-top:10px}
-th{background:var(--muda);padding:10px;font-size:12px;text-align:left}td{padding:8px;border-top:1px solid #eee;font-size:13px}
-td input{width:52px;padding:6px;border-radius:6px;border:1px solid #ccc;text-align:center}
-.btn{background:var(--hijau);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
-.kop{text-align:center;border-bottom:3px solid var(--hijau);padding-bottom:12px;margin-bottom:15px}
-.rank-1{background:#fff9c4!important;font-weight:bold}.rank-2{background:var(--muda)!important}.rank-3{background:#ffebee!important}
-.profil-foto-preview{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--hijau);background:#eee;display:block;margin-bottom:10px}
-@media print{.no-print{display:none!important}.main{padding:0}}
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#f1f5f9;padding:15px}
+  h1{text-align:center;margin:5px 0;font-size:22px}
+  p.sub{text-align:center;color:#64748b;margin:0 0 15px}
+  .dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+  .card{background:white;padding:14px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #0001}
+  .card b{font-size:24px;display:block}
+  .card span{font-size:12px;color:#64748b}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  input,button{padding:10px;border-radius:8px;border:1px solid #cbd5e1}
+  button{background:#16a34a;color:white;border:none;font-weight:bold;cursor:pointer}
+  button.blue{background:#2563eb} button.red{background:#dc2626} button.orange{background:#f59e0b}
+  .wrap{background:white;border-radius:12px;overflow:auto;box-shadow:0 2px 8px #0001}
+  table{border-collapse:collapse;width:100%;min-width:950px}
+  th{background:#16a34a;color:white;padding:10px;font-size:13px}
+  th.yellow{background:#facc15;color:black}
+  td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:14px}
+  td input{width:65px;text-align:center;padding:6px}
+  td.nama input{width:160px;text-align:left}
+  .juara1{background:#fef9c3!important;font-weight:bold}
+  .cetak-judul{display:none}
+  @media print{
+    body{background:white;padding:0}
+    .dash,.controls,.no-print{display:none!important}
+    .cetak-judul{display:block;text-align:center;margin-bottom:10px}
+    .wrap{box-shadow:none}
+  }
+  @media(max-width:600px){.dash{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar no-print">
-<div class="profil-sidebar">
-<img id="sideFoto" src="https://ui-avatars.com/api/?name=Guru+DTA&background=ffffff&color=1b8a5a">
-<div id="sideNama" style="font-weight:600;margin-top:8px">Guru DTA</div>
-<div style="font-size:12px;opacity:.8">DTA Miftahul Falah</div>
-</div>
-<button class="active" onclick="showPage('dashboard')">📊 Dashboard</button>
-<button onclick="showPage('siswa')">👨‍🎓 Data Siswa</button>
-<button onclick="showPage('nilai1')">📝 Nilai Sem 1</button>
-<button onclick="showPage('nilai2')">📝 Nilai Sem 2</button>
-<button onclick="showPage('raport')">🏆 Raport + Ranking</button>
-<button onclick="showPage('profil')">👤 Profil Guru</button>
-</aside>
-<main class="main">
-<section id="dashboard" class="page active">
-<h1 id="judulSekolah">DTA MIFTAHUL FALAH</h1>
-<p>Panel Guru - Sistem Nilai Awal Tengah Akhir + Ranking Otomatis</p>
-<div style="display:flex;gap:15px;margin-top:15px;align-items:center" class="card">
-<img id="dashFoto" src="https://ui-avatars.com/api/?name=Guru+DTA&background=1b8a5a&color=fff" style="width:70px;height:70px;border-radius:50%">
-<div><h3 id="dashNama" style="margin:0">Guru DTA</h3><p id="dashMapel" style="margin:0;opacity:.7">Kelas DTA</p></div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px"><div class="card"><h2 id="jmlSiswa">0</h2><p>Total Siswa</p></div><div class="card"><h2 id="jmlNilai">0</h2><p>Sudah Dinilai</p></div><div class="card" style="background:var(--hijau);color:#fff"><h2>Ranking Auto</h2><p>1,2,3...</p></div></div>
-</section>
 
-<section id="siswa" class="page"><h1>Data Siswa</h1><div class="no-print" style="display:flex;gap:8px;margin:10px 0"><input id="namaSiswa" placeholder="Nama"><input id="nisSiswa" placeholder="NIS"><button class="btn" onclick="tambahSiswa()">+ Tambah</button></div><table><thead><tr><th>NIS</th><th>Nama</th><th>Aksi</th></tr></thead><tbody id="tbodySiswa"></tbody></table></section>
-<section id="nilai1" class="page"><h1>Nilai Semester 1 (Awal, Tengah, Akhir)</h1><div id="wrapNilai1"></div></section>
-<section id="nilai2" class="page"><h1>Nilai Semester 2 (Awal, Tengah, Akhir)</h1><div id="wrapNilai2"></div></section>
-<section id="raport" class="page"><div class="no-print" style="display:flex;justify-content:space-between;align-items:center"><h1>Rekap Raport + Ranking</h1><button class="btn" onclick="window.print()" style="background:#0d2e1f">🖨️ Cetak</button></div><div id="printArea"><div class="kop"><h2>DTA MIFTAHUL FALAH</h2><p>Rekap Raport Gabungan Sem 1 & 2 + Ranking</p><p>Guru: <span id="kopGuru"></span></p></div><table><thead><tr><th>Rank</th><th>Nama</th><th>NIS</th><th>Sem1</th><th>Sem2</th><th>Raport</th><th>Predikat</th></tr></thead><tbody id="tbodyRaport"></tbody></table></div></section>
+<h1>DAFTAR NILAI RAPOT</h1>
+<p class="sub">MADRASAH - Tahun Ajaran 2026/2027 | Dashboard Guru</p>
 
-<section id="profil" class="page">
-<h1>Profil Guru - Dengan Foto</h1>
-<div class="card" style="max-width:420px;display:flex;flex-direction:column;gap:10px">
-<img id="previewFoto" class="profil-foto-preview" src="https://ui-avatars.com/api/?name=Guru+DTA&background=1b8a5a&color=fff">
-<input type="file" id="inputFoto" accept="image/*" onchange="uploadFoto(event)">
-<input id="pNama" placeholder="Nama Guru Lengkap">
-<input id="pNip" placeholder="NIP / NUPTK">
-<input id="pMapel" placeholder="Kelas Diampu">
-<input id="pSekolah" placeholder="Nama Sekolah (contoh: DTA Miftahul Falah)">
-<button class="btn" onclick="simpanProfil()">Simpan Profil + Foto</button>
-<p style="font-size:12px;opacity:.6">Foto otomatis kesimpan, nanti muncul di Dashboard & Sidebar</p>
+<div class="cetak-judul">
+  <h2>DAFTAR NILAI RAPOT</h2>
+  <p id="printInfo"></p>
 </div>
-</section>
-</main>
+
+<div class="dash">
+  <div class="card"><b id="totalSiswa">0</b><span>Total Siswa</span></div>
+  <div class="card"><b id="rataKelas">0</b><span>Rata-rata Kelas</span></div>
+  <div class="card"><b id="nilaiMax">0</b><span>Nilai Tertinggi</span></div>
+  <div class="card"><b id="juara1">-</b><span>Juara 1</span></div>
 </div>
+
+<div class="controls">
+  <input id="cari" placeholder="Cari nama siswa..." oninput="render()">
+  <input id="namaKelas" placeholder="Nama Kelas: ex. VII-A" value="Kelas VII-A">
+  <button class="blue" onclick="tambahSiswa()">+ Tambah Siswa</button>
+  <button onclick="tambahContoh()">Isi Contoh</button>
+  <button class="orange" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+  <button class="red" onclick="hapusSemua()">Hapus Semua</button>
+</div>
+
+<div class="wrap">
+<table>
+  <thead>
+    <tr>
+      <th>NO</th><th>NAMA SISWA</th>
+      <th class="yellow">AL-QURAN</th><th class="yellow">HADIST</th>
+      <th class="yellow">AQIDAH</th><th class="yellow">AKHLAQ</th>
+      <th class="yellow">FIQIH</th><th class="yellow">SKI</th>
+      <th>JUMLAH</th><th>RATA-RATA</th><th>RANGKING</th><th class="no-print">AKSI</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+</div>
+<p style="font-size:12px;color:#64748b">* Nilai 0-100. Jumlah, Rata-rata & Rangking otomatis. Untuk cetak PDF: klik Cetak -> pilih Save as PDF.</p>
 
 <script>
-const MAPEL = ['Quran','Akhlak','Fiqih','B.Arab','Tahfidz'];
-let siswa = JSON.parse(localStorage.getItem('siswa')||'[]');
-let n1 = JSON.parse(localStorage.getItem('n1')||'{}');
-let n2 = JSON.parse(localStorage.getItem('n2')||'{}');
-let profil = JSON.parse(localStorage.getItem('profil')||'{"nama":"Guru DTA","nip":"-","mapel":"Kelas DTA","sekolah":"DTA MIFTAHUL FALAH","foto":""}');
-
-function save(){localStorage.setItem('siswa',JSON.stringify(siswa));localStorage.setItem('n1',JSON.stringify(n1));localStorage.setItem('n2',JSON.stringify(n2));localStorage.setItem('profil',JSON.stringify(profil));}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');render();}
-function tambahSiswa(){const nm=document.getElementById('namaSiswa').value.trim();const nis=document.getElementById('nisSiswa').value.trim();if(!nm||!nis) return alert('Lengkapi');siswa.push({nis,nama:nm});save();render();}
-function hapusSiswa(nis){if(confirm('Hapus?')){siswa=siswa.filter(s=>s.nis!=nis);delete n1[nis];delete n2[nis];save();render();}}
-function uploadFoto(e){
- const file=e.target.files[0]; if(!file) return;
- const reader=new FileReader();
- reader.onload=function(ev){ profil.foto=ev.target.result; document.getElementById('previewFoto').src=profil.foto; save(); render(); }
- reader.readAsDataURL(file);
+let siswa = JSON.parse(localStorage.getItem('rapot')||'[]');
+const mapel = ['quran','hadist','aqidah','akhlaq','fiqih','ski'];
+function hitung(s){
+  let jml = mapel.reduce((a,m)=>a+(Number(s[m])||0),0);
+  return {jumlah:jml, rata:(jml/mapel.length)};
 }
-function update(sem,nis,mapel,jenis,val){let t=sem==1?n1:n2;if(!t[nis]) t[nis]={};if(!t[nis][mapel]) t[nis][mapel]={a:0,t:0,ak:0};t[nis][mapel][jenis]=Number(val)||0;save();render();}
-function rataMapel(o){if(!o) return 0; const v=[o.a||0,o.t||0,o.ak||0].filter(x=>x>0); return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;}
-function rataSem(d){if(!d) return 0; let tot=0,c=0; MAPEL.forEach(m=>{const r=rataMapel(d[m]); if(r>0){tot+=r;c++;}}); return c?tot/c:0;}
-function predikat(n){if(n>=90) return 'Mumtaz'; if(n>=80) return 'Jayyid Jiddan'; if(n>=70) return 'Jayyid'; return 'Maqbul';}
-function renderNilai(sem){
- const wrap=document.getElementById(sem==1?'wrapNilai1':'wrapNilai2'); const data=sem==1?n1:n2; let html='';
- siswa.forEach(s=>{
-   html+=`<div class="card" style="margin-bottom:12px"><b>${s.nama}</b><table><thead><tr><th>Mapel</th><th>Awal</th><th>Tengah</th><th>Akhir</th><th>Rata</th></tr></thead><tbody>`;
-   MAPEL.forEach(m=>{
-     const d=(data[s.nis]&&data[s.nis][m])||{a:'',t:'',ak:''};
-     html+=`<tr><td>${m}</td><td><input value="${d.a||''}" onchange="update(${sem},'${s.nis}','${m}','a',this.value)"></td><td><input value="${d.t||''}" onchange="update(${sem},'${s.nis}','${m}','t',this.value)"></td><td><input value="${d.ak||''}" onchange="update(${sem},'${s.nis}','${m}','ak',this.value)"></td><td><b>${rataMapel(d).toFixed(1)}</b></td></tr>`;
-   });
-   html+=`<tr style="background:#e8f5e9"><td colspan=4><b>RATA SEM ${sem}</b></td><td><b>${rataSem(data[s.nis]).toFixed(1)}</b></td></tr></tbody></table></div>`;
- });
- wrap.innerHTML=html||'Belum ada siswa';
+function ranking(){
+  let sorted=[...siswa].map(s=>({...s,...hitung(s)}))
+    .sort((a,b)=>b.rata-a.rata);
+  let rankMap={};
+  sorted.forEach((s,i)=>{ rankMap[s.id]=i+1; });
+  return rankMap;
 }
 function render(){
- const foto = profil.foto || `https://ui-avatars.com/api/?name=${encodeURIComponent(profil.nama)}&background=1b8a5a&color=fff`;
- document.getElementById('sideFoto').src=foto; document.getElementById('dashFoto').src=foto; document.getElementById('previewFoto').src=foto;
- document.getElementById('sideNama').innerText=profil.nama; document.getElementById('dashNama').innerText=profil.nama;
- document.getElementById('dashMapel').innerText=profil.mapel; document.getElementById('judulSekolah').innerText=profil.sekolah||'DTA MIFTAHUL FALAH';
- document.getElementById('kopGuru').innerText=profil.nama; document.getElementById('jmlSiswa').innerText=siswa.length;
- document.getElementById('tbodySiswa').innerHTML=siswa.map(s=>`<tr><td>${s.nis}</td><td>${s.nama}</td><td><button onclick="hapusSiswa('${s.nis}')">Hapus</button></td></tr>`).join('');
- document.getElementById('pNama').value=profil.nama; document.getElementById('pNip').value=profil.nip||''; document.getElementById('pMapel').value=profil.mapel||''; document.getElementById('pSekolah').value=profil.sekolah||'DTA MIFTAHUL FALAH';
- renderNilai(1); renderNilai(2);
- let list=siswa.map(s=>{const r1=rataSem(n1[s.nis]);const r2=rataSem(n2[s.nis]);const akhir=(r1&&r2)?(r1+r2)/2:(r1||r2||0);return{...s,r1,r2,akhir};}).sort((a,b)=>b.akhir-a.akhir);
- document.getElementById('tbodyRaport').innerHTML=list.map((s,i)=>{const rank=i+1;let cls=rank==1?'rank-1':rank==2?'rank-2':rank==3?'rank-3':'';return `<tr class="${cls}"><td>${rank}</td><td>${s.nama}</td><td>${s.nis}</td><td>${s.r1.toFixed(1)}</td><td>${s.r2.toFixed(1)}</td><td><b>${s.akhir.toFixed(1)}</b></td><td>${predikat(s.akhir)}</td></tr>`;}).join('');
+  let q=(document.getElementById('cari').value||'').toLowerCase();
+  let rankMap=ranking();
+  let tbody=document.getElementById('tbody');
+  tbody.innerHTML='';
+  let tampil=siswa.filter(s=>s.nama.toLowerCase().includes(q));
+  // urutkan sesuai rangking biar juara 1 di atas
+  tampil.sort((a,b)=>rankMap[a.id]-rankMap[b.id]);
+  tampil.forEach((s,idx)=>{
+    let h=hitung(s);
+    let tr=document.createElement('tr');
+    if(rankMap[s.id]==1) tr.className='juara1';
+    tr.innerHTML=`<td>${idx+1}</td>
+    <td class="nama"><input value="${s.nama}" onchange="ubah(${s.id},'nama',this.value)"></td>
+    ${mapel.map(m=>`<td><input type="number" min="0" max="100" value="${s[m]||0}" onchange="ubah(${s.id},'${m}',this.value)"></td>`).join('')}
+    <td><b>${h.jumlah}</b></td><td><b>${h.rata.toFixed(2)}</b></td>
+    <td>🏆 ${rankMap[s.id]}</td>
+    <td class="no-print"><button class="red" onclick="hapus(${s.id})">Hapus</button></td>`;
+    tbody.appendChild(tr);
+  });
+  let totalRata = siswa.length ? (siswa.reduce((a,s)=>a+hitung(s).rata,0)/siswa.length).toFixed(2):0;
+  let maxRata = siswa.length ? Math.max(...siswa.map(s=>hitung(s).rata)).toFixed(2):0;
+  let j1 = siswa.length ? [...siswa].sort((a,b)=>hitung(b).rata-hitung(a).rata)[0].nama : '-';
+  document.getElementById('totalSiswa').innerText=siswa.length;
+  document.getElementById('rataKelas').innerText=totalRata;
+  document.getElementById('nilaiMax').innerText=maxRata;
+  document.getElementById('juara1').innerText=j1;
+  document.getElementById('printInfo').innerText=document.getElementById('namaKelas').value+' | Total: '+siswa.length+' Siswa';
+  localStorage.setItem('rapot',JSON.stringify(siswa));
 }
-function simpanProfil(){profil.nama=document.getElementById('pNama').value||'Guru DTA';profil.nip=document.getElementById('pNip').value;profil.mapel=document.getElementById('pMapel').value;profil.sekolah=document.getElementById('pSekolah').value||'DTA MIFTAHUL FALAH';save();render();alert('Profil + Foto Tersimpan!');}
+function ubah(id,key,val){ let s=siswa.find(x=>x.id==id); s[key]=val; render(); }
+function tambahSiswa(){ siswa.push({id:Date.now(),nama:'Siswa Baru',quran:0,hadist:0,aqidah:0,akhlaq:0,fiqih:0,ski:0}); render(); }
+function hapus(id){ siswa=siswa.filter(x=>x.id!=id); render(); }
+function hapusSemua(){ if(confirm('Hapus semua data?')){ siswa=[]; render(); } }
+function tambahContoh(){
+  siswa=[
+    {id:1,nama:'Ahmad Fauzi',quran:90,hadist:85,aqidah:75,akhlaq:80,fiqih:70,ski:80},
+    {id:2,nama:'Siti Nur',quran:70,hadist:75,aqidah:70,akhlaq:70,fiqih:70,ski:70},
+    {id:3,nama:'Fahrul Munawar',quran:85,hadist:80,aqidah:75,akhlaq:75,fiqih:70,ski:70},
+  ]; render();
+}
 render();
 </script>
 </body>
