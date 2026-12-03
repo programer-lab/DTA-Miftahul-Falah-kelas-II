@@ -1,13 +1,13 @@
 {
   "name": "YAMIFAC - Nilai Rapot",
   "short_name": "YAMIFAC",
-  "description": "Daftar Nilai Rapot Yayasan Miftahul Falah Cilewo",
+  "description": "Aplikasi Nilai Rapot YAMIFAC",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#008237",
   "theme_color": "#008237",
-  "orientation": "landscape",
   "icons": [
     {
       "src": "./icon-192.jpg",
