@@ -1,24 +1,14 @@
 {
-  "name": "Dashboard Nilai Rapot",
-  "short_name": "Nilai Rapot",
-  "description": "Daftar Nilai Rapot MI Nurul Huda",
+  "name": "YAMIFAC - Nilai Rapot",
+  "short_name": "YAMIFAC",
+  "description": "Daftar Nilai Rapot Yayasan Miftahul Falah Cilewo",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#1e293b",
-  "theme_color": "#1e293b",
+  "background_color": "#008237",
+  "theme_color": "#008237",
   "orientation": "landscape",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
