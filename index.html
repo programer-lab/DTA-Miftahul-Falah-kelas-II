@@ -3,153 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DAFTAR NILAI RAPOT</title>
+<title>Daftar Nilai Rapot</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;padding:15px}
-h1{text-align:center;margin:5px 0}
-.sub{text-align:center;color:#64748b;margin:0 0 15px}
-.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
-.card{background:#fff;padding:14px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #0001}
-.card b{font-size:24px;display:block}.card span{font-size:12px;color:#64748b}
-.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
-.box h3{margin:0 0 10px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-input,button{padding:11px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px}
-input[type=number]{width:70px;text-align:center;font-weight:bold}
-button{background:#16a34a;color:#fff;border:none;font-weight:bold;cursor:pointer}
-button.blue{background:#2563eb} button.red{background:#dc2626} button.orange{background:#f59e0b}
-.wrap{background:#fff;border-radius:12px;overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:1000px}
-th{background:#16a34a;color:#fff;padding:10px;font-size:13px}
-th.kuning{background:#facc15;color:#000}
-td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:center}
-td.nama{text-align:left;min-width:170px;font-weight:bold}
-td.otomatis{background:#f8fafc;font-weight:bold;color:#0f172a}
-td input{width:68px}
-.juara1{background:#fef9c3!important}
-@media print{body{background:#fff}.dash,.box,.no-print{display:none!important}}
-@media(max-width:600px){.dash{grid-template-columns:repeat(2,1fr)}}
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#f1f1f1;padding:12px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+  button{border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+  .btn-blue{background:#2563eb;color:#fff}
+  .btn-green{background:#16a34a;color:#fff}
+  .btn-yellow{background:#eab308;color:#000}
+  .btn-red{background:#dc2626;color:#fff}
+  .btn-gray{background:#fff;border:1px solid #ccc}
+  .paper{background:#fff;max-width:1300px;margin:auto;padding:14px;overflow-x:auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .top-inputs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+  .top-inputs input{padding:8px;border:1px solid #aaa;border-radius:6px;font-weight:bold;text-align:center}
+  #judul{font-size:18px;width:100%;max-width:520px;text-transform:uppercase}
+  table{border-collapse:collapse;width:100%;min-width:1000px}
+  th,td{border:1px solid #000;padding:5px;text-align:center;font-size:13px}
+  th{background:#8BC34A}
+  th.mapel{background:#FFEB3B}
+  th.jumlah-head{background:#FFEB3B}
+  td.nama{text-align:left;white-space:nowrap}
+  td.yellow{background:#FFEB3B;font-weight:bold}
+  td.rata{background:#FFEB3B;font-weight:bold}
+  input.cell{width:100%;border:0;text-align:center;font-size:13px;background:transparent;outline:none}
+  input.nama-input{width:180px;text-align:left;font-weight:bold;text-transform:uppercase}
+  input:focus{background:#fef9c3}
+  .footer{margin-top:10px;text-align:center;font-size:12px;color:#666}
+  @media print{
+    body{background:#fff;padding:0}
+    .toolbar,.top-inputs,.no-print{display:none!important}
+    .paper{box-shadow:none;padding:0;max-width:none}
+    input{border:0!important}
+  }
 </style>
 </head>
 <body>
 
-<h1>DAFTAR NILAI RAPOT</h1>
-<p class="sub">Dashboard Guru - Isi Nilai Manual, Jumlah / Rata-rata / Rangking Otomatis</p>
-
-<div class="dash">
-  <div class="card"><b id="totalSiswa">0</b><span>Total Siswa</span></div>
-  <div class="card"><b id="rataKelas">0</b><span>Rata-rata Kelas</span></div>
-  <div class="card"><b id="nilaiMax">0</b><span>Nilai Tertinggi</span></div>
-  <div class="card"><b id="juara1">-</b><span>Juara 1</span></div>
+<div class="toolbar no-print">
+  <button class="btn-blue" onclick="tambahSiswa()">+ Tambah Siswa</button>
+  <button class="btn-blue" onclick="tambahMapel()">+ Tambah Mapel</button>
+  <button class="btn-red" onclick="hapusMapelTerakhir()">- Hapus Mapel Terakhir</button>
+  <button class="btn-green" onclick="exportExcel()">⬇ Download Excel</button>
+  <button class="btn-yellow" onclick="window.print()">🖨 Cetak / PDF</button>
+  <button class="btn-gray" onclick="resetSemua()">Reset</button>
 </div>
 
-<!-- 1. MASUKIN SISWA DULU -->
-<div class="box">
-  <h3>1. Tambah Siswa Dulu</h3>
-  <div class="row">
-    <input id="inputNama" placeholder="Nama siswa... ex: Ahmad Fauzi" style="flex:1;min-width:200px">
-    <input id="inputNIS" placeholder="NIS / No Absen (boleh kosong)">
-    <button class="blue" onclick="tambahSiswa()">+ Tambah Siswa</button>
-    <button onclick="isiContoh()">Isi 3 Contoh</button>
+<div class="paper">
+  <div class="top-inputs no-print">
+    <input id="judul" value="DAFTAR NILAI RAPOT KELAS 2" oninput="updateJudul()">
+    <input id="namaSekolah" placeholder="Nama Sekolah / Madrasah" style="width:260px">
+    <input id="semester" placeholder="Semester / Tahun Ajaran" style="width:220px">
   </div>
-  <p style="font-size:12px;color:#64748b;margin:8px 0 0">Siswa ditambah dulu satu-satu, baru isi nilainya di tabel bawah. Data tersimpan otomatis di HP/laptop.</p>
-</div>
+  <h2 id="judulTampil" style="text-align:center;margin:4px 0 10px;text-transform:uppercase">DAFTAR NILAI RAPOT KELAS 2</h2>
+  <p id="infoTampil" style="text-align:center;margin-top:-6px;font-size:13px"></p>
 
-<!-- 2. ISI NILAI -->
-<div class="box" style="padding:10px 15px">
-  <div class="row">
-    <input id="cari" placeholder="Cari nama siswa..." oninput="render()" style="flex:1">
-    <input id="namaKelas" value="Kelas VII-A" style="width:140px">
-    <button class="orange" onclick="window.print()">🖨️ Cetak / PDF</button>
-    <button class="red" onclick="hapusSemua()">Hapus Semua</button>
-  </div>
+  <table id="tabelNilai">
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+    <tfoot id="tfoot"></tfoot>
+  </table>
+  <p class="footer">JUMLAH, RATA-RATA & RANGKING terhitung otomatis. Klik angka untuk mengubah nilai.</p>
 </div>
-
-<div class="wrap">
-<table>
-<thead><tr>
-<th>NO</th><th>NAMA SISWA</th>
-<th class="kuning">AL-QURAN<br><small>isi manual</small></th>
-<th class="kuning">HADIST<br><small>isi manual</small></th>
-<th class="kuning">AQIDAH<br><small>isi manual</small></th>
-<th class="kuning">AKHLAQ<br><small>isi manual</small></th>
-<th class="kuning">FIQIH<br><small>isi manual</small></th>
-<th class="kuning">SKI<br><small>isi manual</small></th>
-<th>JUMLAH<br><small>otomatis</small></th>
-<th>RATA-RATA<br><small>otomatis</small></th>
-<th>RANGKING<br><small>otomatis</small></th>
-<th class="no-print">AKSI</th>
-</tr></thead>
-<tbody id="tbody"></tbody>
-</table>
-</div>
-<p style="font-size:12px;color:#64748b">Cara pakai: Tambah nama siswa -> ketik nilai tiap mapel 0-100 di kotak kuning -> Jumlah, Rata-rata, Rangking langsung berubah sendiri.</p>
 
 <script>
-let siswa = JSON.parse(localStorage.getItem('rapot_v2')||'[]');
-const mapel = ['quran','hadist','aqidah','akhlaq','fiqih','ski'];
-const label = {quran:'AL-QURAN',hadist:'HADIST',aqidah:'AQIDAH',akhlaq:'AKHLAQ',fiqih:'FIQIH',ski:'SKI'};
+let mapel = ["AL-QURAN","HADIST","AQIDAH","AKHLAQ","FIQIH","SKI","B.ARAB","IMLA MUFRODAT","HOT FIQIH","HISABAH","SAPINATULN AJA","AKHLAKUL BANIN","AQOIDUD"];
+let siswa = [
+  "DESI NURLITA","DIO SUTRISNO","FATHIR ALFAIRUZ MUNAWAR","HASANUDIN","LILIS INDRIYANI",
+  "LUTFI ALKALIFI ZIKRI","NAYRA AZAHRA SABRINA","NIA NAZWA","RAFKA RADITYA RAGA",
+  "RAJATA KASYFA AL MUHYI","REVALDI AL AZKA","REVALINA PUTRI","SHINDI AL ROPIAH","WIDIA PUTRI"
+];
+// contoh nilai awal, bisa dihapus / diubah
+let nilai = siswa.map(()=> mapel.map(()=> ""));
+nilai[0]=[90,85,75,80,70,80,75,85,85,85,85,85,75];
+nilai[11]=[95,90,90,90,80,90,85,90,90,90,90,90,80];
 
-function hitung(s){
-  let j = mapel.reduce((a,m)=>a+(Number(s[m])||0),0);
-  return {jumlah:j, rata:j/mapel.length};
+function updateJudul(){
+  document.getElementById('judulTampil').innerText = document.getElementById('judul').value || "DAFTAR NILAI RAPOT";
+  document.getElementById('infoTampil').innerText = document.getElementById('namaSekolah').value + "  " + document.getElementById('semester').value;
 }
-function getRank(){
-  let sorted=[...siswa].sort((a,b)=>hitung(b).rata-hitung(a).rata);
-  let m={}; sorted.forEach((s,i)=>m[s.id]=i+1); return m;
-}
+document.getElementById('namaSekolah').addEventListener('input',updateJudul);
+document.getElementById('semester').addEventListener('input',updateJudul);
+
 function render(){
-  let q=(document.getElementById('cari').value||'').toLowerCase();
-  let rank=getRank();
-  let tbody=document.getElementById('tbody');
-  tbody.innerHTML='';
-  let tampil=siswa.filter(s=>(s.nama+' '+s.nis).toLowerCase().includes(q));
-  tampil.sort((a,b)=>rank[a.id]-rank[b.id]);
-  if(tampil.length==0){
-    tbody.innerHTML='<tr><td colspan="13" style="padding:20px;color:#64748b">Belum ada siswa. Tambah siswa dulu di atas ya.</td></tr>';
-  }
-  tampil.forEach((s,idx)=>{
-    let h=hitung(s);
-    let tr=document.createElement('tr');
-    if(rank[s.id]==1) tr.className='juara1';
-    tr.innerHTML=`<td>${idx+1}</td>
-    <td class="nama">${s.nama}<br><small style="color:#64748b;font-weight:normal">NIS: ${s.nis||'-'}</small></td>
-    ${mapel.map(m=>`<td><input type="number" min="0" max="100" value="${s[m]??''}" placeholder="0" oninput="ubah(${s.id},'${m}',this.value)"></td>`).join('')}
-    <td class="otomatis">${h.jumlah}</td>
-    <td class="otomatis">${h.rata.toFixed(2)}</td>
-    <td class="otomatis">🏆 ${rank[s.id]}</td>
-    <td class="no-print"><button class="red" onclick="hapus(${s.id})">Hapus</button></td>`;
-    tbody.appendChild(tr);
+  let thead = `<tr><th rowspan="2" style="width:35px">NO</th><th rowspan="2" style="width:200px">NAMA SISWA</th><th colspan="${mapel.length}">MATA PELAJARAN</th><th rowspan="2">JUMLAH</th><th rowspan="2">RANGKING</th><th rowspan="2" class="no-print">AKSI</th></tr><tr>`;
+  mapel.forEach((m,i)=>{ thead += `<th class="mapel"><input class="cell" style="font-weight:bold" value="${m}" onchange="ubahMapel(${i},this.value)"></th>` });
+  thead += `</tr>`;
+  document.getElementById('thead').innerHTML = thead;
+
+  let tbody = "";
+  siswa.forEach((nama,ri)=>{
+    tbody += `<tr><td>${ri+1}</td><td class="nama"><input class="cell nama-input" value="${nama}" onchange="siswa[${ri}]=this.value.toUpperCase();render()"></td>`;
+    mapel.forEach((m,ci)=>{
+      tbody += `<td><input class="cell" type="number" min="0" max="100" value="${nilai[ri][ci]}" oninput="nilai[${ri}][${ci}]=this.value;hitung()"></td>`;
+    });
+    tbody += `<td class="yellow" id="jumlah-${ri}">0</td><td class="yellow" id="rank-${ri}">-</td><td class="no-print"><button onclick="hapusSiswa(${ri})" style="background:#fee2e2">Hapus</button></td></tr>`;
   });
-  let rataK = siswa.length ? (siswa.reduce((a,s)=>a+hitung(s).rata,0)/siswa.length).toFixed(2):0;
-  let maxR = siswa.length ? Math.max(...siswa.map(s=>hitung(s).rata)).toFixed(2):0;
-  let j1 = siswa.length ? [...siswa].sort((a,b)=>hitung(b).rata-hitung(a).rata)[0].nama : '-';
-  document.getElementById('totalSiswa').innerText=siswa.length;
-  document.getElementById('rataKelas').innerText=rataK;
-  document.getElementById('nilaiMax').innerText=maxR;
-  document.getElementById('juara1').innerText=j1;
-  localStorage.setItem('rapot_v2',JSON.stringify(siswa));
+  document.getElementById('tbody').innerHTML = tbody;
+
+  let tfoot = `<tr><td colspan="2" style="background:#ddd;font-weight:bold">RATA - RATA</td>`;
+  mapel.forEach((m,ci)=>{ tfoot += `<td class="rata" id="rata-${ci}">0</td>` });
+  tfoot += `<td style="background:#ddd"></td><td style="background:#ddd"></td><td class="no-print"></td></tr>`;
+  document.getElementById('tfoot').innerHTML = tfoot;
+  hitung();
 }
-function tambahSiswa(){
-  let nama=document.getElementById('inputNama').value.trim();
-  let nis=document.getElementById('inputNIS').value.trim();
-  if(!nama) return alert('Isi nama siswanya dulu ya!');
-  siswa.push({id:Date.now(),nama,nis,quran:'',hadist:'',aqidah:'',akhlaq:'',fiqih:'',ski:''});
-  document.getElementById('inputNama').value=''; document.getElementById('inputNIS').value='';
-  render(); document.getElementById('inputNama').focus();
+
+function hitung(){
+  let jumlahArr = siswa.map((_,ri)=>{
+    let j = 0; mapel.forEach((_,ci)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)) j+=v; });
+    let el=document.getElementById(`jumlah-${ri}`); if(el) el.innerText=j||0;
+    return j;
+  });
+  // Ranking: jumlah terbesar = 1, nilai sama = ranking sama
+  let sorted=[...jumlahArr].sort((a,b)=>b-a);
+  jumlahArr.forEach((j,ri)=>{
+    let el=document.getElementById(`rank-${ri}`); if(el) el.innerText = j>0 ? sorted.indexOf(j)+1 : "-";
+  });
+  // Rata-rata per mapel
+  mapel.forEach((_,ci)=>{
+    let total=0, cnt=0;
+    siswa.forEach((_,ri)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)&&nilai[ri][ci]!==""){ total+=v; cnt++; } });
+    let el=document.getElementById(`rata-${ci}`); if(el) el.innerText = cnt? (total/cnt).toFixed(2).replace('.',',') : "0";
+  });
 }
-function ubah(id,key,val){ let s=siswa.find(x=>x.id==id); s[key]=val; render(); }
-function hapus(id){ if(confirm('Hapus siswa ini?')){ siswa=siswa.filter(x=>x.id!=id); render(); } }
-function hapusSemua(){ if(confirm('Hapus semua siswa?')){ siswa=[]; render(); } }
-function isiContoh(){
-  siswa=[
-    {id:1,nama:'Ahmad Fauzi',nis:'001',quran:90,hadist:85,aqidah:75,akhlaq:80,fiqih:70,ski:80},
-    {id:2,nama:'Siti Nur Haliza',nis:'002',quran:70,hadist:75,aqidah:70,akhlaq:70,fiqih:70,ski:70},
-    {id:3,nama:'Fahrul Munawar',nis:'003',quran:85,hadist:80,aqidah:75,akhlaq:75,fiqih:70,ski:70},
-  ]; render();
+
+function tambahSiswa(){ siswa.push("NAMA SISWA BARU"); nilai.push(mapel.map(()=> "")); render(); }
+function hapusSiswa(i){ if(confirm("Hapus "+siswa[i]+"?")){ siswa.splice(i,1); nilai.splice(i,1); render(); } }
+function tambahMapel(){ let n=prompt("Nama mapel baru:","MAPEL BARU"); if(n){ mapel.push(n.toUpperCase()); nilai.forEach(r=>r.push("")); render(); } }
+function ubahMapel(i,v){ mapel[i]=v.toUpperCase(); }
+function hapusMapelTerakhir(){ if(mapel.length>1){ mapel.pop(); nilai.forEach(r=>r.pop()); render(); } }
+function resetSemua(){ if(confirm("Reset semua nilai jadi kosong?")){ nilai=siswa.map(()=>mapel.map(()=> "")); render(); } }
+
+function exportExcel(){
+  hitung();
+  let judul=document.getElementById('judul').value;
+  let rows=[[judul],"",["NO","NAMA SISWA",...mapel,"JUMLAH","RANGKING"]];
+  siswa.forEach((nama,ri)=>{
+    let j=0; mapel.forEach((_,ci)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)) j+=v; });
+    let sorted=[...siswa.map((_,r)=>{let s=0; mapel.forEach((_,c)=>{let v=parseFloat(nilai[r][c]); if(!isNaN(v)) s+=v;}); return s;})].sort((a,b)=>b-a);
+    rows.push([ri+1,nama,...nilai[ri],j, j>0?sorted.indexOf(j)+1:"-"]);
+  });
+  let rata=["","RATA - RATA"];
+  mapel.forEach((_,ci)=>{ let t=0,c=0; siswa.forEach((_,ri)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)&&nilai[ri][ci]!==""){t+=v;c++;}}); rata.push(c?(t/c).toFixed(2):"0"); });
+  rata.push("",""); rows.push(rata);
+  let csv=rows.map(r=>r.map(c=>`"${c}"`).join(";")).join("\n");
+  let blob=new Blob(["\ufeff"+csv],{type:"text/csv"});
+  let a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="daftar-nilai-rapot.csv"; a.click();
+  alert("File Excel (CSV) terdownload. Buka di Excel, lalu Save As .xlsx kalau mau.");
 }
-document.getElementById('inputNama').addEventListener('keydown',e=>{ if(e.key==='Enter') tambahSiswa(); });
+
 render();
 </script>
 </body>
