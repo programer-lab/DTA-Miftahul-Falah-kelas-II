@@ -4,11 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Nilai Rapot</title>
+
+<!-- BISA DI-INSTALL JADI APLIKASI HP -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e293b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nilai Rapot">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx-js-style.min.js"></script>
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   body{margin:0;background:#eef2f7;display:flex;min-height:100vh}
-  /* ===== SIDEBAR DASHBOARD ===== */
   .sidebar{width:280px;background:#1e293b;color:#fff;padding:16px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
   .logo{font-size:18px;font-weight:900;text-align:center;padding:6px;background:#0f172a;border-radius:10px}
   .logo small{display:block;font-size:11px;font-weight:normal;color:#94a3b8}
@@ -28,7 +38,6 @@
   .stat b{font-size:18px;display:block;color:#facc15}
   .stat span{font-size:11px;color:#cbd5e1}
   .sidebar .ket{font-size:11px;color:#94a3b8;text-align:center}
-  /* ===== KONTEN KANAN ===== */
   .main{flex:1;padding:12px;overflow-x:hidden}
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
   button{border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
@@ -54,23 +63,13 @@
   .ttd .spasi{height:55px}
   @media(max-width:800px){ body{flex-direction:column} .sidebar{width:100%} }
   @page{size:landscape A3;margin:8mm}
-  @media print{
-    body{background:#fff;display:block}
-    .sidebar,.toolbar,.top-info,.no-print{display:none!important}
-    .main{padding:0}
-    .paper{box-shadow:none;border-radius:0;padding:0}
-    .wrap{overflow:visible}
-    th,td{font-size:9px;padding:3px 1px} input{font-size:9px!important}
-    .ttd{margin-top:16px}
-  }
+  @media print{ body{background:#fff;display:block} .sidebar,.toolbar,.top-info,.no-print{display:none!important} .main{padding:0} .paper{box-shadow:none;border-radius:0;padding:0} .wrap{overflow:visible} th,td{font-size:9px;padding:3px 1px} input{font-size:9px!important} .ttd{margin-top:16px} }
 </style>
 </head>
 <body>
 
-<!-- ============ DASHBOARD KIRI ============ -->
 <div class="sidebar">
   <div class="logo">📚 DASHBOARD RAPOT<small>MI NURUL HUDA - BELENDUNG</small></div>
-
   <div class="profil">
     <div class="foto" id="fotoPreview">👨‍🏫</div>
     <label>Upload Foto Guru</label>
@@ -84,12 +83,10 @@
     <label>Mata Pelajaran / Jabatan</label>
     <input id="profilJabatan" placeholder="Contoh: Wali Kelas 3" value="Wali Kelas 3" oninput="syncProfil()">
   </div>
-
   <div class="menu">
     <button id="btnSem1" onclick="pindahSemester('1')">📗 Semester 1 <span class="badge" id="badge1">0 Siswa</span></button>
     <button id="btnSem2" onclick="pindahSemester('2')">📘 Semester 2 <span class="badge" id="badge2">0 Siswa</span></button>
   </div>
-
   <div class="stat">
     <div><b id="statSiswa">0</b><span>Total Siswa</span></div>
     <div><b id="statRata">0</b><span>Rata-rata Kelas</span></div>
@@ -99,7 +96,6 @@
   <div class="ket">Profil & nilai Semester 1 dan 2 tersimpan terpisah.<br>Ganti semester di menu di atas.</div>
 </div>
 
-<!-- ============ KONTEN KANAN ============ -->
 <div class="main">
   <div class="toolbar no-print">
     <button class="btn-blue" onclick="tambahSiswa()">+ Tambah Siswa</button>
@@ -109,23 +105,18 @@
     <button class="btn-yellow" onclick="window.print()">🖨 Cetak / PDF Berwarna</button>
     <button class="btn-gray" onclick="resetSemua()">Reset Nilai</button>
   </div>
-
   <div class="paper">
     <div class="top-info no-print">
       <input id="judul" value="DAFTAR NILAI RAPOT KELAS 3 SEMESTER 1" oninput="updateJudul()">
       <input id="namaSekolah" value="MI NURUL HUDA" style="width:200px">
       <input id="tahunAjaran" placeholder="Tahun Ajaran 2025/2026" style="width:200px">
     </div>
-
     <h2 id="judulTampil" style="text-align:center;margin:4px 0 4px;text-transform:uppercase">DAFTAR NILAI RAPOT KELAS 3 SEMESTER 1</h2>
     <p id="infoTampil" style="text-align:center;margin-top:0;font-size:12px"></p>
     <p id="infoWalas" style="text-align:center;margin-top:-6px;font-size:12px;font-weight:bold"></p>
-
     <div class="wrap">
       <table><thead id="thead"></thead><tbody id="tbody"></tbody><tfoot id="tfoot"></tfoot></table>
     </div>
-
-    <!-- TTD HANYA WALI KELAS -->
     <div class="ttd">
       <div>
         <div>Belendung, <input id="tanggalTTD" value="Desember 2025" style="width:130px;display:inline-block"></div>
@@ -141,8 +132,6 @@
 <script>
 let mapel = ["AL-QURAN","HADIST","AQIDAH","AKHLAQ","FIQIH","SKI","B.ARAB","IMLA MUFRODAT","HOT FIQIH","HISABAH","SAPINATULN AJA","AKHLAKUL BANIN","AQOIDUD"];
 let siswaDefault = ["DESI NURLITA","DIO SUTRISNO","FATHIR ALFAIRUZ MUNAWAR","HASANUDIN","LILIS INDRIYANI","LUTFI ALKALIFI ZIKRI","NAYRA AZAHRA SABRINA","NIA NAZWA","RAFKA RADITYA RAGA","RAJATA KASYFA AL MUHYI","REVALDI AL AZKA","REVALINA PUTRI","SHINDI AL ROPIAH","WIDIA PUTRI"];
-
-// DATA PER SEMESTER - PROFIL GURU JUGA DIPISAH
 let dataPerSemester = {
   "1": { siswa:[...siswaDefault], nilai:siswaDefault.map(()=>mapel.map(()=> "")), profil:{nama:"",nip:"",kelas:"KELAS 3",jabatan:"Wali Kelas 3",foto:""} },
   "2": { siswa:[...siswaDefault], nilai:siswaDefault.map(()=>mapel.map(()=> "")), profil:{nama:"",nip:"",kelas:"KELAS 3",jabatan:"Wali Kelas 3",foto:""} }
@@ -152,13 +141,10 @@ dataPerSemester["1"].nilai[11]=[95,90,90,90,80,90,85,90,90,90,90,90,80];
 let semesterAktif="1";
 let siswa=dataPerSemester["1"].siswa;
 let nilai=dataPerSemester["1"].nilai;
-
 function pindahSemester(sem){
-  // simpan dulu
   simpanProfilKeData();
   dataPerSemester[semesterAktif].siswa=siswa; dataPerSemester[semesterAktif].nilai=nilai;
   semesterAktif=sem; siswa=dataPerSemester[sem].siswa; nilai=dataPerSemester[sem].nilai;
-  // load profil semester itu
   let p=dataPerSemester[sem].profil;
   document.getElementById('profilNama').value=p.nama;
   document.getElementById('profilNip').value=p.nip;
@@ -167,7 +153,6 @@ function pindahSemester(sem){
   document.getElementById('namaWalas').value=p.nama;
   document.getElementById('nipWalas').value=p.nip;
   document.getElementById('fotoPreview').innerHTML = p.foto ? `<img src="${p.foto}">` : "👨‍🏫";
-  let kelasNum = p.kelas.replace(/[^0-9]/g,'')||"3";
   document.getElementById('judul').value=`DAFTAR NILAI RAPOT ${p.kelas} SEMESTER ${sem}`;
   document.getElementById('btnSem1').classList.toggle('aktif',sem=="1");
   document.getElementById('btnSem2').classList.toggle('aktif',sem=="2");
@@ -201,7 +186,6 @@ document.getElementById('namaSekolah').addEventListener('input',updateJudul);
 document.getElementById('tahunAjaran').addEventListener('input',updateJudul);
 document.getElementById('namaWalas').addEventListener('input',()=>{ document.getElementById('profilNama').value=document.getElementById('namaWalas').value; simpanProfilKeData(); updateJudul(); });
 document.getElementById('nipWalas').addEventListener('input',()=>{ document.getElementById('profilNip').value=document.getElementById('nipWalas').value; simpanProfilKeData(); });
-
 function render(){
   let thead=`<tr><th rowspan="2" class="no-col">NO</th><th rowspan="2" class="nama-col">NAMA SISWA</th><th colspan="${mapel.length}">MATA PELAJARAN</th><th rowspan="2" class="jumlah-col">JUMLAH</th><th rowspan="2" class="rank-col">RANGKING</th><th rowspan="2" class="no-print" style="width:50px">AKSI</th></tr><tr>`;
   mapel.forEach((m,i)=>{ thead+=`<th class="mapel mapel-col"><input class="cell mapel-input" value="${m}" onchange="mapel[${i}]=this.value.toUpperCase();render()"></th>` });
@@ -223,7 +207,6 @@ function hitung(){
   let sorted=[...jumlahArr].sort((a,b)=>b-a);
   jumlahArr.forEach((j,ri)=>{ let el=document.getElementById(`rank-${ri}`); if(el) el.innerText=j>0?sorted.indexOf(j)+1:"-"; });
   mapel.forEach((_,ci)=>{ let t=0,c=0; siswa.forEach((_,ri)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)&&nilai[ri][ci]!==""){t+=v;c++;}}); let el=document.getElementById(`rata-${ci}`); if(el) el.innerText=c?(t/c).toFixed(2).replace('.',','):"0"; });
-  // update dashboard
   document.getElementById('badge1').innerText=dataPerSemester["1"].siswa.length+" Siswa";
   document.getElementById('badge2').innerText=dataPerSemester["2"].siswa.length+" Siswa";
   document.getElementById('statSiswa').innerText=siswa.length;
@@ -238,7 +221,6 @@ function hapusSiswa(i){ if(confirm("Hapus "+siswa[i]+"?")){ siswa.splice(i,1); n
 function tambahMapel(){ let n=prompt("Nama mapel baru:","MAPEL BARU"); if(n){ mapel.push(n.toUpperCase()); Object.values(dataPerSemester).forEach(d=>d.nilai.forEach(r=>r.push(""))); render(); } }
 function hapusMapelTerakhir(){ if(mapel.length>1){ mapel.pop(); Object.values(dataPerSemester).forEach(d=>d.nilai.forEach(r=>r.pop())); render(); } }
 function resetSemua(){ if(confirm("Reset nilai semester ini?")){ nilai=siswa.map(()=>mapel.map(()=> "")); dataPerSemester[semesterAktif].nilai=nilai; render(); } }
-
 function exportExcel(){
   try{
     hitung(); simpanProfilKeData();
@@ -268,6 +250,7 @@ function exportExcel(){
   }catch(e){ alert("Excel gagal: "+e.message); }
 }
 pindahSemester('1');
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 </script>
 </body>
- </html>
+</html>
