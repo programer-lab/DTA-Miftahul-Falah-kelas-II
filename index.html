@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Nilai Rapot</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx-js-style.min.js"></script>
 <style>
-  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   body{margin:0;background:#f1f1f1;padding:10px}
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px;position:sticky;top:0;background:#f1f1f1;padding:8px;z-index:10}
   button{border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
@@ -15,21 +15,16 @@
   .btn-yellow{background:#eab308;color:#000}
   .btn-red{background:#dc2626;color:#fff}
   .btn-gray{background:#fff;border:1px solid #ccc}
-  .paper{background:#fff;max-width:100%;margin:auto;padding:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .paper{background:#fff;max-width:100%;margin:auto;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
   .wrap{overflow-x:auto;width:100%}
   .top-inputs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
-  .top-inputs input{padding:8px;border:1px solid #aaa;border-radius:6px;font-weight:bold;text-align:center}
-  #judul{font-size:17px;width:100%;max-width:520px;text-transform:uppercase}
+  .top-inputs input,.top-inputs select{padding:8px;border:1px solid #aaa;border-radius:6px;font-weight:bold;text-align:center}
+  #judul{font-size:16px;width:100%;max-width:520px;text-transform:uppercase}
   table{border-collapse:collapse;width:100%;table-layout:fixed}
   th,td{border:1px solid #000;padding:4px 2px;text-align:center;font-size:11px;overflow:hidden}
   th{background:#8BC34A;vertical-align:middle}
   th.mapel{background:#FFEB3B;word-break:break-word;white-space:normal;line-height:1.1;height:48px}
-  th.jumlah-head{background:#FFEB3B}
-  th.no-col{width:28px}
-  th.nama-col{width:150px}
-  th.mapel-col{width:58px}
-  th.jumlah-col{width:55px}
-  th.rank-col{width:55px}
+  th.no-col{width:28px} th.nama-col{width:150px} th.mapel-col{width:58px} th.jumlah-col{width:55px} th.rank-col{width:55px}
   td.nama{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   td.yellow{background:#FFEB3B;font-weight:bold}
   td.rata{background:#FFEB3B;font-weight:bold}
@@ -37,6 +32,9 @@
   input.nama-input{width:100%;text-align:left;font-weight:bold;text-transform:uppercase;font-size:11px}
   input.mapel-input{font-weight:bold;font-size:10px;white-space:normal;word-break:break-word}
   input:focus{background:#fef9c3}
+  .ttd{display:flex;justify-content:space-between;margin-top:22px;padding:0 20px;font-size:12px;text-align:center}
+  .ttd input{border:0;border-bottom:1px dotted #000;text-align:center;font-weight:bold;padding:4px;width:220px;display:block;margin:4px auto}
+  .ttd .spasi{height:55px}
   .footer{margin-top:8px;text-align:center;font-size:11px;color:#666}
   @page{size:landscape A3;margin:8mm}
   @media print{
@@ -48,6 +46,8 @@
     th,td{font-size:9px;padding:3px 1px}
     input{font-size:9px!important}
     h2{font-size:14px!important}
+    .ttd{margin-top:18px}
+    .ttd input{border-bottom:1px solid #000}
   }
 </style>
 </head>
@@ -57,18 +57,31 @@
   <button class="btn-blue" onclick="tambahSiswa()">+ Tambah Siswa</button>
   <button class="btn-blue" onclick="tambahMapel()">+ Tambah Mapel</button>
   <button class="btn-red" onclick="hapusMapelTerakhir()">- Hapus Mapel</button>
-  <button class="btn-green" onclick="exportExcel()">⬇ Download Excel (.xlsx)</button>
-  <button class="btn-yellow" onclick="window.print()">🖨 Cetak / PDF</button>
+  <button class="btn-green" onclick="exportExcel()">⬇ Download Excel Berwarna</button>
+  <button class="btn-yellow" onclick="window.print()">🖨 Cetak / PDF Berwarna</button>
   <button class="btn-gray" onclick="resetSemua()">Reset Nilai</button>
 </div>
 
 <div class="paper">
   <div class="top-inputs no-print">
-    <input id="judul" value="DAFTAR NILAI RAPOT KELAS 2" oninput="updateJudul()">
-    <input id="namaSekolah" placeholder="Nama Sekolah / Madrasah" style="width:260px">
-    <input id="semester" placeholder="Semester / Tahun Ajaran" style="width:220px">
+    <select id="pilihKelas" onchange="gantiKelasSemester()">
+      <option value="2">KELAS 2</option>
+      <option value="3" selected>KELAS 3</option>
+      <option value="1">KELAS 1</option>
+      <option value="4">KELAS 4</option>
+      <option value="5">KELAS 5</option>
+      <option value="6">KELAS 6</option>
+    </select>
+    <select id="pilihSemester" onchange="gantiKelasSemester()" style="background:#fef08a">
+      <option value="1">SEMESTER 1</option>
+      <option value="2">SEMESTER 2</option>
+    </select>
+    <input id="judul" value="DAFTAR NILAI RAPOT KELAS 3 SEMESTER 1" oninput="updateJudul()">
+    <input id="namaSekolah" placeholder="Nama Sekolah / Madrasah" style="width:240px" value="MI NURUL HUDA">
+    <input id="semester" placeholder="Tahun Ajaran, contoh: 2025/2026" style="width:220px">
   </div>
-  <h2 id="judulTampil" style="text-align:center;margin:4px 0 6px;text-transform:uppercase">DAFTAR NILAI RAPOT KELAS 2</h2>
+
+  <h2 id="judulTampil" style="text-align:center;margin:4px 0 6px;text-transform:uppercase">DAFTAR NILAI RAPOT KELAS 3 SEMESTER 1</h2>
   <p id="infoTampil" style="text-align:center;margin-top:-4px;font-size:12px"></p>
 
   <div class="wrap">
@@ -78,19 +91,57 @@
     <tfoot id="tfoot"></tfoot>
   </table>
   </div>
-  <p class="footer">JUMLAH, RATA-RATA & RANGKING terhitung otomatis. Klik angka untuk mengubah nilai. Pas print pilih: Layout = Landscape, Paper = A3, Scale = Fit to page.</p>
+
+  <!-- TANDA TANGAN -->
+  <div class="ttd">
+    <div>
+      <div>Mengetahui,</div>
+      <div>Kepala Madrasah</div>
+      <div class="spasi"></div>
+      <input id="namaKepsek" placeholder="Nama Kepala Madrasah">
+      <input id="nipKepsek" placeholder="NIP / NUPTK">
+    </div>
+    <div>
+      <div>Belendung, <input id="tanggalTTD" value="Desember 2025" style="width:130px;display:inline-block;border-bottom:1px dotted #000"></div>
+      <div>Wali Kelas</div>
+      <div class="spasi"></div>
+      <input id="namaWalas" placeholder="Nama Wali Kelas" value="">
+      <input id="nipWalas" placeholder="NIP / NUPTK Wali Kelas">
+    </div>
+  </div>
+
+  <p class="footer no-print">JUMLAH, RATA-RATA & RANGKING otomatis. Pilih Semester 1 / 2 di atas, nilainya tersimpan terpisah. Pas print pilih: Landscape, A3, centang Background Graphics / Warna Latar.</p>
 </div>
 
 <script>
 let mapel = ["AL-QURAN","HADIST","AQIDAH","AKHLAQ","FIQIH","SKI","B.ARAB","IMLA MUFRODAT","HOT FIQIH","HISABAH","SAPINATULN AJA","AKHLAKUL BANIN","AQOIDUD"];
-let siswa = ["DESI NURLITA","DIO SUTRISNO","FATHIR ALFAIRUZ MUNAWAR","HASANUDIN","LILIS INDRIYANI","LUTFI ALKALIFI ZIKRI","NAYRA AZAHRA SABRINA","NIA NAZWA","RAFKA RADITYA RAGA","RAJATA KASYFA AL MUHYI","REVALDI AL AZKA","REVALINA PUTRI","SHINDI AL ROPIAH","WIDIA PUTRI"];
-let nilai = siswa.map(()=> mapel.map(()=> ""));
-nilai[0]=[90,85,75,80,70,80,75,85,85,85,85,85,75];
-nilai[11]=[95,90,90,90,80,90,85,90,90,90,90,90,80];
+let siswaDefault = ["DESI NURLITA","DIO SUTRISNO","FATHIR ALFAIRUZ MUNAWAR","HASANUDIN","LILIS INDRIYANI","LUTFI ALKALIFI ZIKRI","NAYRA AZAHRA SABRINA","NIA NAZWA","RAFKA RADITYA RAGA","RAJATA KASYFA AL MUHYI","REVALDI AL AZKA","REVALINA PUTRI","SHINDI AL ROPIAH","WIDIA PUTRI"];
 
+// DATA DIPISAH PER SEMESTER - biar gak ketuker
+let dataPerSemester = {
+  "1": { siswa: [...siswaDefault], nilai: siswaDefault.map(()=> mapel.map(()=> "")) },
+  "2": { siswa: [...siswaDefault], nilai: siswaDefault.map(()=> mapel.map(()=> "")) }
+};
+dataPerSemester["1"].nilai[0]=[90,85,75,80,70,80,75,85,85,85,85,85,75];
+dataPerSemester["1"].nilai[11]=[95,90,90,90,80,90,85,90,90,90,90,90,80];
+let semesterAktif = "1";
+let siswa = dataPerSemester[semesterAktif].siswa;
+let nilai = dataPerSemester[semesterAktif].nilai;
+
+function gantiKelasSemester(){
+  // simpan dulu data semester lama
+  dataPerSemester[semesterAktif].siswa = siswa;
+  dataPerSemester[semesterAktif].nilai = nilai;
+  semesterAktif = document.getElementById('pilihSemester').value;
+  let kelas = document.getElementById('pilihKelas').value;
+  siswa = dataPerSemester[semesterAktif].siswa;
+  nilai = dataPerSemester[semesterAktif].nilai;
+  document.getElementById('judul').value = `DAFTAR NILAI RAPOT KELAS ${kelas} SEMESTER ${semesterAktif}`;
+  updateJudul(); render();
+}
 function updateJudul(){
   document.getElementById('judulTampil').innerText = document.getElementById('judul').value || "DAFTAR NILAI RAPOT";
-  document.getElementById('infoTampil').innerText = (document.getElementById('namaSekolah').value + "  " + document.getElementById('semester').value).trim();
+  document.getElementById('infoTampil').innerText = (document.getElementById('namaSekolah').value + "  -  Tahun Ajaran " + document.getElementById('semester').value).trim();
 }
 document.getElementById('namaSekolah').addEventListener('input',updateJudul);
 document.getElementById('semester').addEventListener('input',updateJudul);
@@ -100,7 +151,6 @@ function render(){
   mapel.forEach((m,i)=>{ thead += `<th class="mapel mapel-col"><input class="cell mapel-input" value="${m}" onchange="mapel[${i}]=this.value.toUpperCase();render()"></th>` });
   thead += `</tr>`;
   document.getElementById('thead').innerHTML = thead;
-
   let tbody = "";
   siswa.forEach((nama,ri)=>{
     tbody += `<tr><td>${ri+1}</td><td class="nama"><input class="cell nama-input" value="${nama}" onchange="siswa[${ri}]=this.value.toUpperCase()"></td>`;
@@ -110,36 +160,30 @@ function render(){
     tbody += `<td class="yellow" id="jumlah-${ri}">0</td><td class="yellow" id="rank-${ri}">-</td><td class="no-print"><button onclick="hapusSiswa(${ri})" style="background:#fee2e2;padding:4px 6px">Hapus</button></td></tr>`;
   });
   document.getElementById('tbody').innerHTML = tbody;
-
   let tfoot = `<tr><td colspan="2" style="background:#ddd;font-weight:bold">RATA - RATA</td>`;
   mapel.forEach((m,ci)=>{ tfoot += `<td class="rata" id="rata-${ci}">0</td>` });
   tfoot += `<td style="background:#ddd"></td><td style="background:#ddd"></td><td class="no-print"></td></tr>`;
   document.getElementById('tfoot').innerHTML = tfoot;
   hitung();
 }
-
 function hitung(){
   let jumlahArr = siswa.map((_,ri)=>{
     let j=0; mapel.forEach((_,ci)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)) j+=v; });
-    let el=document.getElementById(`jumlah-${ri}`); if(el) el.innerText=j||0;
-    return j;
+    let el=document.getElementById(`jumlah-${ri}`); if(el) el.innerText=j||0; return j;
   });
   let sorted=[...jumlahArr].sort((a,b)=>b-a);
-  jumlahArr.forEach((j,ri)=>{
-    let el=document.getElementById(`rank-${ri}`); if(el) el.innerText = j>0 ? sorted.indexOf(j)+1 : "-";
-  });
+  jumlahArr.forEach((j,ri)=>{ let el=document.getElementById(`rank-${ri}`); if(el) el.innerText = j>0 ? sorted.indexOf(j)+1 : "-"; });
   mapel.forEach((_,ci)=>{
     let total=0,cnt=0;
     siswa.forEach((_,ri)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)&&nilai[ri][ci]!==""){ total+=v; cnt++; } });
     let el=document.getElementById(`rata-${ci}`); if(el) el.innerText = cnt? (total/cnt).toFixed(2).replace('.',',') : "0";
   });
 }
-
 function tambahSiswa(){ siswa.push("NAMA SISWA BARU"); nilai.push(mapel.map(()=> "")); render(); }
 function hapusSiswa(i){ if(confirm("Hapus "+siswa[i]+"?")){ siswa.splice(i,1); nilai.splice(i,1); render(); } }
-function tambahMapel(){ let n=prompt("Nama mapel baru:","MAPEL BARU"); if(n){ mapel.push(n.toUpperCase()); nilai.forEach(r=>r.push("")); render(); } }
-function hapusMapelTerakhir(){ if(mapel.length>1){ mapel.pop(); nilai.forEach(r=>r.pop()); render(); } }
-function resetSemua(){ if(confirm("Reset semua nilai jadi kosong?")){ nilai=siswa.map(()=>mapel.map(()=> "")); render(); } }
+function tambahMapel(){ let n=prompt("Nama mapel baru:","MAPEL BARU"); if(n){ mapel.push(n.toUpperCase()); Object.values(dataPerSemester).forEach(d=>d.nilai.forEach(r=>r.push(""))); render(); } }
+function hapusMapelTerakhir(){ if(mapel.length>1){ mapel.pop(); Object.values(dataPerSemester).forEach(d=>d.nilai.forEach(r=>r.pop())); render(); } }
+function resetSemua(){ if(confirm("Reset nilai semester ini jadi kosong?")){ nilai=siswa.map(()=>mapel.map(()=> "")); dataPerSemester[semesterAktif].nilai=nilai; render(); } }
 
 function exportExcel(){
   try{
@@ -147,7 +191,7 @@ function exportExcel(){
     let judul=document.getElementById('judul').value || "DAFTAR NILAI RAPOT";
     let data=[];
     data.push([judul]);
-    data.push([document.getElementById('namaSekolah').value + " " + document.getElementById('semester').value]);
+    data.push([document.getElementById('namaSekolah').value + " - Tahun Ajaran " + document.getElementById('semester').value]);
     data.push([]);
     data.push(["NO","NAMA SISWA",...mapel,"JUMLAH","RANGKING"]);
     let jumlahArr = siswa.map((_,ri)=>{ let j=0; mapel.forEach((_,ci)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)) j+=v; }); return j; });
@@ -159,20 +203,54 @@ function exportExcel(){
     let rata=["","RATA - RATA"];
     mapel.forEach((_,ci)=>{ let t=0,c=0; siswa.forEach((_,ri)=>{ let v=parseFloat(nilai[ri][ci]); if(!isNaN(v)&&nilai[ri][ci]!==""){t+=v;c++;}}); rata.push(c? Number((t/c).toFixed(2)) : 0); });
     rata.push("",""); data.push(rata);
+    data.push([]);
+    data.push(["","","Mengetahui,","Wali Kelas"]);
+    data.push(["","","Kepala Madrasah",""]);
+    data.push(["","","",""]);
+    data.push(["","", document.getElementById('namaKepsek').value||"( Nama Kepala )", document.getElementById('namaWalas').value||"( Nama Wali Kelas )"]);
+    data.push(["","", document.getElementById('nipKepsek').value||"NIP / NUPTK", document.getElementById('nipWalas').value||"NIP / NUPTK"]);
 
     let ws = XLSX.utils.aoa_to_sheet(data);
-    // atur lebar kolom biar pas
     ws['!cols'] = [{wch:5},{wch:28}, ...mapel.map(()=>({wch:13})), {wch:10},{wch:10}];
-    // gabung judul di atas
     ws['!merges'] = [{s:{r:0,c:0}, e:{r:0,c:mapel.length+3}}, {s:{r:1,c:0}, e:{r:1,c:mapel.length+3}}];
+
+    // WARNA EXCEL - biar sama kayak di web
+    const hijau = {fill:{fgColor:{rgb:"FF8BC34A"}}, font:{bold:true}, alignment:{horizontal:"center",vertical:"center",wrapText:true}, border:{top:{style:"thin"},bottom:{style:"thin"},left:{style:"thin"},right:{style:"thin"}}};
+    const kuning = {fill:{fgColor:{rgb:"FFFFEB3B"}}, font:{bold:true}, alignment:{horizontal:"center",vertical:"center",wrapText:true}, border:{top:{style:"thin"},bottom:{style:"thin"},left:{style:"thin"},right:{style:"thin"}}};
+    const biasa = {alignment:{horizontal:"center",vertical:"center"}, border:{top:{style:"thin"},bottom:{style:"thin"},left:{style:"thin"},right:{style:"thin"}}};
+    const judulStyle = {fill:{fgColor:{rgb:"FFFFFFFF"}}, font:{bold:true,sz:14}, alignment:{horizontal:"center"}};
+
+    // header baris 4 (index 3)
+    for(let c=0;c<mapel.length+4;c++){
+      let cell = ws[XLSX.utils.encode_cell({r:3,c:c})];
+      if(cell) cell.s = (c<2) ? hijau : (c<2+mapel.length ? kuning : kuning);
+    }
+    // baris judul
+    let c0 = ws[XLSX.utils.encode_cell({r:0,c:0})]; if(c0) c0.s = judulStyle;
+    let c1 = ws[XLSX.utils.encode_cell({r:1,c:0})]; if(c1) c1.s = {font:{bold:true}, alignment:{horizontal:"center"}};
+    // baris siswa - kolom jumlah & ranking kuning
+    for(let r=4;r<4+siswa.length;r++){
+      for(let c=0;c<mapel.length+4;c++){
+        let cell = ws[XLSX.utils.encode_cell({r:r,c:c})];
+        if(!cell) continue;
+        if(c>=2+mapel.length) cell.s = kuning;
+        else if(c==1) cell.s = {...biasa, alignment:{horizontal:"left"}};
+        else cell.s = biasa;
+      }
+    }
+    // baris rata-rata
+    let rRata = 4+siswa.length;
+    for(let c=0;c<mapel.length+4;c++){
+      let cell = ws[XLSX.utils.encode_cell({r:rRata,c:c})];
+      if(cell) cell.s = kuning;
+    }
+
     let wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Nilai Rapot");
-    XLSX.writeFile(wb, "daftar-nilai-rapot.xlsx");
-  }catch(e){
-    alert("Excel gagal di-download karena internet / browser ke-block. Coba buka pakai Chrome dan izinkan download. Error: "+e.message);
-  }
+    XLSX.utils.book_append_sheet(wb, ws, "Nilai Semester "+semesterAktif);
+    XLSX.writeFile(wb, `nilai-kelas-${document.getElementById('pilihKelas').value}-semester-${semesterAktif}.xlsx`);
+  }catch(e){ alert("Excel gagal. Coba buka pakai Chrome dan izinkan download. "+e.message); }
 }
-render();
+gantiKelasSemester();
 </script>
 </body>
 </html>
